@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "AutomationTestingEnd-to-End_Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Valid Transaction",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://template.postman-echo.com/validTransaction",
+          "protocol": "https",
+          "host": ["template", "postman-echo", "com"],
+          "path": ["validTransaction"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Transaction ID is present\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.transactionId).to.not.be.undefined;",
+              "});",
+              "pm.test(\"Status is SUCCESS\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.status).to.eql(\"SUCCESS\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid Transaction",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://template.postman-echo.com/invalidTransaction",
+          "protocol": "https",
+          "host": ["template", "postman-echo", "com"],
+          "path": ["invalidTransaction"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test(\"Error message is correct\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.error).to.eql(\"Invalid Transaction\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
